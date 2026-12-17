@@ -1,0 +1,5 @@
+refs/
+Versions/
+*.dll
+Install.cmd
+Install.ps1

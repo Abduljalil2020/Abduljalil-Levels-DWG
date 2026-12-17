@@ -1,0 +1,25 @@
+name: Build Revit installers
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Build and test seven targets
+        shell: pwsh
+        run: |
+          ./References.ps1
+          ./Build.ps1
+          ./Package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Revit-2021-2027
+          path: '*-Setup.exe'
+          if-no-files-found: error
